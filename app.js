@@ -697,9 +697,10 @@ document.querySelectorAll('.sheet .grab').forEach(gr => { let y0 = null; const s
   gr.addEventListener('pointermove', e => { if(y0 == null) return; const dy = Math.max(0, e.clientY - y0); sh.style.transform = `translateY(${dy}px)`; });
   gr.addEventListener('pointerup', e => { if(y0 == null) return; const dy = e.clientY - y0; y0 = null; sh.style.transition = ''; sh.style.transform = ''; if(dy > 80) hide(); }); });
 // glisser vers le haut sur « Mon mois » ouvre le bilan
-{ let y0 = null; const tab = $('monthTab');
-  tab.addEventListener('pointerdown', e => y0 = e.clientY);
-  tab.addEventListener('pointerup', e => { if(y0 != null){ renderMonths(); show('monthSheet'); } y0 = null; }); }
+$('monthTab').onclick = () => { renderMonths(); show('monthSheet'); vibrate(10); };
+// glisser vers le haut depuis le bas de l'écran ouvre aussi le bilan
+{ let y0 = null; addEventListener('pointerdown', e => { y0 = !openSheet && e.clientY > innerHeight - 140 ? e.clientY : null; }, true);
+  addEventListener('pointerup', e => { if(y0 != null && y0 - e.clientY > 70){ renderMonths(); show('monthSheet'); } y0 = null; }, true); }
 
 /* Saisie */
 let form = {act:null, min:30, km:null, feel:1};
